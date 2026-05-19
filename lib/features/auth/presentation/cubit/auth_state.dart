@@ -1,7 +1,14 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_enterprise_architecture/features/auth/domain/entities/auth_user.dart';
 
-enum AuthStatus { initial, loading, authenticated, failure }
+enum AuthStatus {
+  initial,
+  checkingSession,
+  unauthenticated,
+  loading,
+  authenticated,
+  failure,
+}
 
 class AuthState extends Equatable {
   const AuthState({
@@ -13,18 +20,6 @@ class AuthState extends Equatable {
   final AuthStatus status;
   final AuthUser? user;
   final String? errorMessage;
-
-  AuthState copyWith({
-    AuthStatus? status,
-    AuthUser? user,
-    String? errorMessage,
-  }) {
-    return AuthState(
-      status: status ?? this.status,
-      user: user ?? this.user,
-      errorMessage: errorMessage,
-    );
-  }
 
   @override
   List<Object?> get props => [status, user, errorMessage];

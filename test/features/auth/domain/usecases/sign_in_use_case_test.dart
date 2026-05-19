@@ -44,6 +44,11 @@ void main() {
 
 class _SuccessfulAuthRepository implements AuthRepository {
   @override
+  Future<Result<AuthUser?>> getSavedUser() async {
+    return const Success(null);
+  }
+
+  @override
   Future<Result<AuthUser>> signIn({
     required String email,
     required String password,
@@ -56,5 +61,10 @@ class _SuccessfulAuthRepository implements AuthRepository {
         token: 'token',
       ),
     );
+  }
+
+  @override
+  Future<Result<void>> signOut() async {
+    return const Success<void>(null);
   }
 }

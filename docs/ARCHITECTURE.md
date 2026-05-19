@@ -10,7 +10,7 @@ infrastructure.
 - `domain`: entities, repository contracts, use cases.
 - `data`: DTOs/models, remote/local data sources, repository implementations.
 - `core`: dependency injection, routing, networking, environment config, theme,
-  and shared error types.
+  secure storage, token injection, and shared error types.
 
 ## Dependency Rule
 
@@ -46,3 +46,34 @@ lib/features/orders/
 
 Register the feature in `core/di/service_locator.dart` and expose routes from
 `core/routing/app_router.dart`.
+
+## Session Flow
+
+```text
+LoginPage
+  -> AuthCubit
+  -> SignInUseCase
+  -> AuthRepository
+  -> AuthRemoteDataSource
+  -> AuthLocalDataSource
+  -> SecureStorageService
+```
+
+Authenticated REST calls do not read session state directly. `AuthInterceptor`
+asks `AuthTokenProvider` for the current token and injects the Bearer header.
+
+## Route Protection
+
+`AppRouter` listens to `AuthCubit` and redirects:
+
+- unauthenticated users to `/login`
+- authenticated users away from `/login` to `/dashboard`
+
+This keeps route access centralized instead of scattering auth checks across
+pages.
+
+## Architecture Decisions
+
+- [ADR 0001: Feature-First Clean Architecture](adr/0001-feature-first-clean-architecture.md)
+- [ADR 0002: Manual Model Mapping](adr/0002-manual-model-mapping.md)
+- [ADR 0003: Session Storage and Token Injection](adr/0003-session-storage-and-token-injection.md)

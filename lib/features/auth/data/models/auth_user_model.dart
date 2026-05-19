@@ -22,6 +22,15 @@ class AuthUserModel {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'email': email,
+      'displayName': displayName,
+      'token': token,
+    };
+  }
+
   AuthUser toEntity() {
     return AuthUser(
       id: id,

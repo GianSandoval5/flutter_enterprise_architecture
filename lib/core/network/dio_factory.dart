@@ -5,7 +5,10 @@ import 'package:flutter_enterprise_architecture/core/config/app_environment.dart
 class DioFactory {
   const DioFactory._();
 
-  static Dio create(AppEnvironment environment) {
+  static Dio create(
+    AppEnvironment environment, {
+    Interceptor? authInterceptor,
+  }) {
     final dio = Dio(
       BaseOptions(
         baseUrl: environment.baseUrl,
@@ -18,6 +21,10 @@ class DioFactory {
         },
       ),
     );
+
+    if (authInterceptor != null) {
+      dio.interceptors.add(authInterceptor);
+    }
 
     if (environment.enableNetworkLogs && kDebugMode) {
       dio.interceptors.add(

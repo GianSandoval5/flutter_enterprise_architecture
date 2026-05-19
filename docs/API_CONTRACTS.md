@@ -32,3 +32,16 @@ Dio exceptions are mapped to typed application exceptions in `ApiClient`:
 
 Repositories convert exceptions into domain-friendly `Failure` values through
 `Result<T>`.
+
+## Authenticated Requests
+
+`DioFactory` installs `AuthInterceptor`, which reads the current token from
+`AuthTokenProvider`. Feature data sources should not attach Authorization
+headers manually.
+
+```text
+SecureStorageService -> AuthTokenProvider -> AuthInterceptor -> Dio
+```
+
+For real APIs, add typed request/response models for each endpoint and keep the
+mapping inside the feature data layer.

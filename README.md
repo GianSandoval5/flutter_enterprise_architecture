@@ -11,6 +11,9 @@ API contracts, testing and CI/CD.
 - Dependency injection with `get_it`.
 - Declarative navigation with `go_router`.
 - REST networking with `dio`.
+- Secure session storage with `flutter_secure_storage`.
+- Bearer token injection through a Dio interceptor.
+- Protected routing based on auth state.
 - Typed error handling through exceptions, failures, and `Result<T>`.
 - Environment configuration with `--dart-define`.
 - Authentication sample flow.
@@ -29,6 +32,7 @@ lib/
     errors/
     network/
     routing/
+    storage/
     theme/
   features/
     auth/
@@ -71,4 +75,12 @@ flutter run --release --dart-define=ENV=prod --dart-define=API_BASE_URL=https://
 - [Architecture](docs/ARCHITECTURE.md)
 - [API contracts](docs/API_CONTRACTS.md)
 - [Environments](docs/ENVIRONMENTS.md)
+- [Feature guide](docs/FEATURE_GUIDE.md)
+- [Security](docs/SECURITY.md)
 - [Testing](docs/TESTING.md)
+
+## Architecture Decisions
+
+- [Feature-first Clean Architecture](docs/adr/0001-feature-first-clean-architecture.md)
+- [Manual model mapping](docs/adr/0002-manual-model-mapping.md)
+- [Session storage and token injection](docs/adr/0003-session-storage-and-token-injection.md)

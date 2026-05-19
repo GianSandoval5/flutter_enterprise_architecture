@@ -18,3 +18,16 @@ flutter run --release --dart-define=ENV=prod --dart-define=API_BASE_URL=https://
 
 Network logs are enabled for `dev` and `staging` in debug mode, and disabled for
 `prod`.
+
+## Suggested Flavor Mapping
+
+For production apps, map build flavors to these runtime environments:
+
+```text
+dev      -> internal QA builds
+staging  -> release-candidate builds against staging services
+prod     -> store builds against production services
+```
+
+Keep secrets out of source control. Use CI/CD environment variables or platform
+secret managers to provide `API_BASE_URL` and any backend-specific values.

@@ -96,6 +96,10 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(height: 24),
                       BlocBuilder<AuthCubit, AuthState>(
                         builder: (context, state) {
+                          if (state.status == AuthStatus.checkingSession) {
+                            return const LinearProgressIndicator();
+                          }
+
                           return AppAsyncButton(
                             label: 'Sign in',
                             isLoading: state.status == AuthStatus.loading,
